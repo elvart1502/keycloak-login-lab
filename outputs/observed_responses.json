@@ -1,0 +1,41 @@
+{
+  "disabled_user": {
+    "message_contains": "disabled",
+    "status": 200
+  },
+  "happy_path_claims_checked": [
+    "aud",
+    "exp",
+    "iss",
+    "nonce",
+    "preferred_username"
+  ],
+  "missing_openid_scope": {
+    "id_token_present": false,
+    "status": 200
+  },
+  "reused_code": {
+    "description": "Code not valid",
+    "error": "invalid_grant",
+    "first": 200,
+    "second": 400
+  },
+  "unregistered_redirect_uri": {
+    "mentions_redirect_uri": true,
+    "start": 400,
+    "status": 400
+  },
+  "userinfo_bad_token": {
+    "body": "",
+    "status": 401
+  },
+  "wrong_password": {
+    "message": "Invalid username or password",
+    "status": 200
+  },
+  "wrong_pkce_verifier": {
+    "description": "PKCE verification failed: Code mismatch",
+    "error": "invalid_grant",
+    "status": 400
+  }
+}
