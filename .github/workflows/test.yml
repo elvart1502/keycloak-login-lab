@@ -1,0 +1,42 @@
+name: login-lab-tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependency
+        run: python -m pip install cryptography
+
+      - name: Start Keycloak 26.0.7
+        run: |
+          docker run -d --name keycloak -p 8080:8080 \
+            -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+            -e KC_BOOTSTRAP_ADMIN_PASSWORD=lab-admin-only-local \
+            quay.io/keycloak/keycloak:26.0.7 start-dev
+
+      - name: Wait for Keycloak
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/realms/master/.well-known/openid-configuration || true)
+            if [ "$code" = "200" ]; then echo "Keycloak is up"; exit 0; fi
+            sleep 3
+          done
+          docker logs keycloak
+          exit 1
+
+      - name: Create lab realm
+        run: python setup_realm.py
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

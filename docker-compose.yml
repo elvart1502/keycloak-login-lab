@@ -1,0 +1,11 @@
+# Start a local Keycloak for the lab: docker compose up -d
+# Then run: python3 setup_realm.py && python3 -m unittest discover -s tests -v
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: lab-admin-only-local
+    ports:
+      - "8080:8080"
