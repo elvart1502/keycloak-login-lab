@@ -2,7 +2,7 @@
 
 [![login-lab-tests](https://github.com/elvart1502/keycloak-login-lab/actions/workflows/test.yml/badge.svg)](https://github.com/elvart1502/keycloak-login-lab/actions/workflows/test.yml)
 
-A login lab that tests OAuth 2.0 and OpenID Connect end to end (authorization code flow with PKCE), checks token signatures, and reproduces common login failures. It includes a troubleshooting runbook built from the observed responses.
+A login lab that tests OAuth 2.0 and OpenID Connect end to end (authorization code flow with PKCE), checks token signatures, and reproduces common login failures. It includes a [troubleshooting runbook](outputs/runbook.md) built from the observed responses.
 
 Open-source Keycloak 26.0.7, running locally. No paid services. Test data only.
 
